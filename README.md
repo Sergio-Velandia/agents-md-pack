@@ -11,6 +11,8 @@ Battle-tested `AGENTS.md` files for real stacks, plus a linter that scores your 
 
 **Let your agent write it:** `npx skills add jains99/agents-md-pack` installs a skill that reads your repo, writes an AGENTS.md from the closest template, scores it and fixes it until it passes. Works in Claude Code, Codex, Cursor and other agents the [skills CLI](https://github.com/vercel-labs/skills) supports.
 
+**Or from the site:** `npx skills add https://jains99.github.io/agents-md-pack --skill agents-md` reads the same skill from the discovery index at `docs/.well-known/agent-skills/index.json` instead of cloning the repo, and checks the archive digest before writing anything.
+
 | How the big repos score ([scorecard](SCORECARD.md)) | Score |
 |---|---:|
 | openai/openai-python | **95** |

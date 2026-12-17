@@ -14,5 +14,7 @@ jobs:
           python-version: "3.12"
       - name: Check python syntax
         run: python3 -m py_compile scripts/check_agents.py
+      - name: Check the well-known skills index is current
+        run: python3 scripts/build_wellknown.py --check
       - name: Score every example
         run: python3 scripts/check_agents.py --all --min 80
