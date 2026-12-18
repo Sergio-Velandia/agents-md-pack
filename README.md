@@ -47,6 +47,7 @@ Then edit two things: your package manager and your test command. Everything els
 | `monorepo` | pnpm, Turborepo | Change only the target package and its dependents, no cross-app imports |
 | `flutter-app` | Flutter, Riverpod, go_router | Feature folders, no build context across async gaps, widget test per screen |
 | `swiftui` | SwiftUI, Xcode, Swift Package Manager, XCTest or Swift Testing, SwiftLint | Thin SwiftUI views, NavigationStack navigation, never edit `.xcodeproj` internals by hand |
+| `laravel` | Laravel 12, PHP 8.3, Composer, Pest, Pint | Thin controllers, reversible migrations, never edit `vendor/` |
 | `python-library` | Python library, uv, pytest, ruff, mypy, nox | Public API is frozen without a deprecation, no runtime dependencies, doctested examples |
 | `typescript-library` | TypeScript npm package, pnpm, tsup, Vitest, changesets | Named exports only, ESM and CJS types checked, no hand version bumps |
 | `spring-boot-service` | Spring Boot 3, Java 21, Gradle, JPA, Flyway, Testcontainers | Append-only migrations, DTOs not entities, real Postgres in integration tests |
