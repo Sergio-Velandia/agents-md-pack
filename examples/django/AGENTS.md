@@ -75,6 +75,12 @@ Read `uv run python manage.py help` before inventing a management command; the b
 - Do not add a dependency without checking it supports Python 3.12 and the project license allowlist.
 - Do not touch `infra/` or deployment configuration from this repository; it is managed elsewhere.
 
+## Code Review Rules
+
+- An applied migration is never edited; change the model and run `makemigrations`.
+- Every write spanning more than one row runs inside `transaction.atomic`.
+- The user model is never imported directly; use `settings.AUTH_USER_MODEL` or `get_user_model()`.
+
 ## Done means
 
 1. `uv run python manage.py makemigrations --check --dry-run` reports no missing migrations.

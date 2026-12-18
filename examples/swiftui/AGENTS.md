@@ -47,6 +47,12 @@ swiftlint
 - Never commit signing secrets or `.xcconfig` files that contain credentials.
 - Never edit generated files such as `*.generated.swift` by hand.
 
+## Code Review Rules
+
+- A SwiftUI view holds no business logic and calls no services directly; state comes from `@Observable` models.
+- Signing secrets, API keys and tokens never appear in source files, committed `.xcconfig` files or Info.plist.
+- Generated files and `.xcodeproj` internals are regenerated or changed in Xcode, never edited by hand.
+
 ## Done means
 
 - `xcodebuild test -scheme App -destination 'platform=iOS Simulator,name=iPhone 16'` passes.

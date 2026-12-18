@@ -63,6 +63,12 @@ bin/rails routes                             # confirm a route before using it
 - Do not add a gem without checking it against the Ruby and Rails versions and the license allowlist.
 - Do not touch `infra/` or deployment config here; those are owned by another repository.
 
+## Code Review Rules
+
+- Never edit `db/schema.rb` by hand; change the database with a migration and run `bin/rails db:migrate`.
+- Controllers use strong parameters and keep actions under 10 lines; branching logic lives in a model method or service.
+- An already-applied migration is never edited; add a new one with a working rollback.
+
 ## Done means
 
 1. `bin/rails db:migrate` and `bin/rails db:rollback` both run cleanly on a scratch database.

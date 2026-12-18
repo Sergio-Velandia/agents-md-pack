@@ -135,6 +135,7 @@ Not on the board? [Score your repo](https://jains99.github.io/agents-md-pack/) a
 - What the project is (15), a fenced block of real commands (15, plus 5 for four or more), how to test (15), at least two explicit never/do-not boundaries (15), a done or verification section (15), three or more level-2 headings (10) and a scope line (5).
 - Vague rules that an agent cannot act on, such as "follow best practices" or "be careful", cost points.
 - Length: under 20 lines or over 220 costs points, because agents skim or truncate long files.
+- Reported without scoring: whether the file has a `## Code Review Rules` section, which Codex code review reads, and how many rules it holds. Every example in this repo carries one.
 - The full rubric and its caveats are in [SCORECARD.md](SCORECARD.md#what-the-score-means).
 
 ## What good looks like

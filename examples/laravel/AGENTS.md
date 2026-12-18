@@ -77,6 +77,12 @@ Run Pint on the files you touched before every commit. Never run `migrate:fresh`
 - Do not hand-edit `composer.lock`; use `composer update <package>` and commit the lockfile.
 - Do not add a package without checking that it supports PHP 8.3 and Laravel 12.
 
+## Code Review Rules
+
+- Controllers validate through a FormRequest and delegate business logic to a service; action bodies stay under 15 lines.
+- Models never use `$guarded = []`; mass assignment is a bug.
+- An applied migration is never edited, and every migration has a working `down()`.
+
 ## Done means
 
 1. `php artisan test` passes.

@@ -61,6 +61,12 @@ cargo run -p payments-api                                 # run the API binary
 - Do not change the workspace `edition` or the MSRV without asking.
 - Never leave `dbg!`, `todo!` or `println!` debugging in library code.
 
+## Code Review Rules
+
+- No `unsafe` is added without `#[allow(unsafe_code)]`, a `// SAFETY:` comment and a test that exercises the invariant.
+- Money stays `i64` minor units; a float is never used for an amount.
+- A shared dependency is declared once in `[workspace.dependencies]` and referenced with `dep.workspace = true`.
+
 ## Done means
 
 1. `cargo fmt --all --check` passes.
