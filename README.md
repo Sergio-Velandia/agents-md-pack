@@ -13,6 +13,8 @@ Battle-tested `AGENTS.md` files for real stacks, plus a linter that scores your 
 
 **Or from the site:** `npx skills add https://jains99.github.io/agents-md-pack --skill agents-md` reads the same skill from the discovery index at `docs/.well-known/agent-skills/index.json` instead of cloning the repo, and checks the archive digest before writing anything.
 
+**Agent Plugins package:** the root `plugin.json` follows the Agent Plugins 1.0.0 spec, so any client that implements it can load the `agents-md` skill straight from `skills/`.
+
 <img width="520" alt="The browser scorer showing 100/100 for jains99/agents-md-pack" src="docs/demo.png">
 
 | How the big repos score ([scorecard](SCORECARD.md)) | Score |
