@@ -1,3 +1,4 @@
+<!-- agents-md-pack template v2026.12. Score and update it: https://jains99.github.io/agents-md-pack/ Keep this line to learn about newer versions; it contains no tracking. -->
 # AGENTS.md
 
 Scope: whole repository. This is a Cargo workspace; every crate lives under `crates/` and shares one `Cargo.lock`.
@@ -42,7 +43,7 @@ cargo run -p payments-api                                 # run the API binary
 - Money is `i64` minor units. Never use floats for amounts.
 - Library functions return `Result` or `Option`; `unwrap` and `expect` are denied by clippy outside tests.
 - Errors use `thiserror` in the library and `anyhow` only at the binary boundary.
-- No `unsafe`. The workspace forbids it; if it is ever truly needed it needs a `// SAFETY:` comment and a test.
+- No `unsafe`. The workspace denies it; a rare justified exception carries `#[allow(unsafe_code)]`, a `// SAFETY:` comment saying why it is sound, and a test.
 
 ## Testing
 
@@ -54,7 +55,7 @@ cargo run -p payments-api                                 # run the API binary
 ## Boundaries
 
 - Never commit `target/` or any build artifact.
-- Never add `unsafe` code without a `// SAFETY:` comment and a test.
+- Never add `unsafe` code without `#[allow(unsafe_code)]`, a `// SAFETY:` comment and a test.
 - Never edit `Cargo.lock` by hand; change `Cargo.toml` and let cargo update it.
 - Do not add a dependency for what `std` already provides.
 - Do not change the workspace `edition` or the MSRV without asking.

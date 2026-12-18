@@ -5,14 +5,13 @@ Scope: whole repository. This is one Rails application. Do not edit anything out
 
 ## Project
 
-Ruby on Rails 7.2 or 8 application on PostgreSQL, with Hotwire (Turbo and Stimulus) for the frontend. Bundler manages gems, RuboCop enforces style, and tests run on Minitest by default or RSpec when the app has a `spec/` directory.
+Ruby on Rails 8 application on Ruby 3.3 and PostgreSQL, with Hotwire (Turbo and Stimulus) for the frontend. Bundler manages gems, RuboCop enforces style, and tests run on Minitest.
 
 ## Setup
 
 ```bash
 bundle install
 bin/rails db:prepare
-bin/rails db:migrate
 bin/rails server
 ```
 
@@ -22,7 +21,6 @@ bin/rails server
 bin/rails db:migrate                          # apply pending migrations
 bin/rails db:rollback STEP=1                  # undo the last migration
 bin/rails test                               # Minitest unit and integration suite
-bundle exec rspec                            # RSpec suite, when spec/ exists
 bin/rubocop                                  # lint and style, must be clean
 bin/rails test test/models/order_test.rb:42   # one test by file and line
 bin/rails zeitwerk:check                      # autoloading check after moving files
@@ -38,7 +36,7 @@ bin/rails routes                             # confirm a route before using it
 - `app/javascript/` Stimulus controllers, one file per controller.
 - `config/routes.rb` the single source of truth for URLs.
 - `db/migrate/` migrations. `db/schema.rb` is generated from them.
-- `test/` or `spec/` mirrors the app tree. Fixtures live in `test/fixtures/`.
+- `test/` mirrors the app tree. Fixtures live in `test/fixtures/`.
 
 ## Patterns
 
@@ -51,7 +49,7 @@ bin/rails routes                             # confirm a route before using it
 
 ## Testing
 
-- Minitest with fixtures, or RSpec with FactoryBot when `spec/` exists. Run the suite for the area you changed before the full run.
+- Minitest with fixtures. Run the test file for the area you changed before the full run.
 - Model tests cover validations, scopes and edge cases. Request or controller tests cover status codes and redirects. System tests cover the user path.
 - A bug fix needs a regression test that fails before the change.
 - Tests must not hit the network. Stub external HTTP with WebMock or VCR.
@@ -68,6 +66,6 @@ bin/rails routes                             # confirm a route before using it
 ## Done means
 
 1. `bin/rails db:migrate` and `bin/rails db:rollback` both run cleanly on a scratch database.
-2. `bin/rubocop` reports no offenses and `bin/rails test` (or `bundle exec rspec`) passes.
+2. `bin/rubocop` reports no offenses and `bin/rails test` passes.
 3. New or changed behavior has a test covering the failure path, not only the happy path.
 4. `git diff db/schema.rb` contains only the changes from the intended migration.

@@ -1,3 +1,4 @@
+<!-- agents-md-pack template v2026.12. Score and update it: https://jains99.github.io/agents-md-pack/ Keep this line to learn about newer versions; it contains no tracking. -->
 # AGENTS.md
 
 Scope: whole repository. This is one Django project. Generated migrations under `apps/*/migrations/` are owned by the database, not by hand edits.
@@ -15,13 +16,14 @@ uv run python manage.py migrate
 uv run python manage.py runserver
 ```
 
-The dev server runs on http://localhost:8000. Set `DJANGO_SETTINGS_MODULE=config.settings.local` in `.env` for local work. Every environment variable the settings read is listed in `.env.example`.
+The dev server runs on http://localhost:8000. `manage.py` loads `.env` with `python-dotenv` and defaults `DJANGO_SETTINGS_MODULE` to `config.settings.local`; override it in the environment for other settings. Every environment variable the settings read is listed in `.env.example`.
 
 ## Commands
 
 ```bash
-uv run ruff check . --fix              # lint, must be clean
-uv run ruff format .                   # format touched files only
+uv run ruff check .                    # lint, must be clean
+uv run ruff check . --fix              # autofix the issues ruff can fix
+uv run ruff format .                   # format the code base
 uv run python manage.py check          # system checks, no errors
 uv run python manage.py makemigrations # after changing a model
 uv run python manage.py migrate        # apply to the local database

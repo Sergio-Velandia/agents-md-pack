@@ -48,7 +48,7 @@ Then edit two things: your package manager and your test command. Everything els
 | `flutter-app` | Flutter, Riverpod, go_router | Feature folders, no build context across async gaps, widget test per screen |
 | `swiftui` | SwiftUI, Xcode, Swift Package Manager, XCTest or Swift Testing, SwiftLint | Thin SwiftUI views, NavigationStack navigation, never edit `.xcodeproj` internals by hand |
 | `laravel` | Laravel 12, PHP 8.3, Composer, Pest, Pint | Thin controllers, reversible migrations, never edit `vendor/` |
-| `rails` | Rails 7/8, Ruby, Bundler, Minitest/RSpec, RuboCop | Thin controllers, reversible migrations, never hand-edit `db/schema.rb` |
+| `rails` | Rails 8, Ruby 3.3, Bundler, Minitest, RuboCop | Thin controllers, reversible migrations, never hand-edit `db/schema.rb` |
 | `python-library` | Python library, uv, pytest, ruff, mypy, nox | Public API is frozen without a deprecation, no runtime dependencies, doctested examples |
 | `typescript-library` | TypeScript npm package, pnpm, tsup, Vitest, changesets | Named exports only, ESM and CJS types checked, no hand version bumps |
 | `spring-boot-service` | Spring Boot 3, Java 21, Gradle, JPA, Flyway, Testcontainers | Append-only migrations, DTOs not entities, real Postgres in integration tests |

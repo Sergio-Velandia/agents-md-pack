@@ -15,7 +15,7 @@ cp .env.example .env
 php artisan key:generate
 php artisan migrate --seed
 npm install
-npm run dev          # Vite dev server, keep it running while editing views
+npm run build        # compile frontend assets once; or run `npm run dev` in a second terminal while editing views
 php artisan serve    # http://127.0.0.1:8000
 ```
 

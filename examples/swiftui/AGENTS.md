@@ -5,7 +5,7 @@ Scope: whole repository. This is one SwiftUI iOS app: an Xcode project plus a Sw
 
 ## Project
 
-Swift 6 app for iOS built with SwiftUI, Xcode 16 and Swift Package Manager. The app target holds the views and features, the package holds shared models and services, and tests live in the app target.
+Swift 6 app for iOS 17 and later, built with SwiftUI, Xcode 16 and Swift Package Manager. The app target holds the views and features, the package holds shared models and services, and tests live in the app target.
 
 ## Setup
 
@@ -29,7 +29,7 @@ swiftlint
 
 ## Patterns
 
-- SwiftUI views stay thin: state comes from `@State`, `@ObservedObject` or `@EnvironmentObject`; views contain no business logic.
+- SwiftUI views stay thin: local state uses `@State` and shared state uses `@Observable` models; views contain no business logic.
 - Navigation uses `NavigationStack` with routes declared in the app target; no `UIKit` navigation calls in feature code.
 - Models are structs or enums with immutable fields; no mutable class state outside the package.
 - User-facing strings go through localization files; no hardcoded strings in views or models.
@@ -37,9 +37,9 @@ swiftlint
 ## Testing
 
 - Run the whole suite with `xcodebuild test -scheme App -destination 'platform=iOS Simulator,name=iPhone 16'`.
-- Run a single test with `xcodebuild test -scheme App -destination 'platform=iOS Simulator,name=iPhone 16' -only-testing:AppTests`.
+- Run a single test with `xcodebuild test -scheme App -destination 'platform=iOS Simulator,name=iPhone 16' -only-testing:AppTests/OrderDetailTests/testRefundButtonAppears`.
 - New view: a unit test for its logic and a view test that renders it and checks its state.
-- Tests use XCTest or Swift Testing; they must not reach the network.
+- Tests use Swift Testing; they must not reach the network.
 
 ## Boundaries
 
