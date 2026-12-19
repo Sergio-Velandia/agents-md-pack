@@ -6,7 +6,7 @@
       "type": "archive",
       "description": "Write, score and fix an AGENTS.md agent-instructions file. Use when the user asks to create, improve, audit or lint an AGENTS.md (or agent instructions for Claude Code, Codex, Cursor, Copilot or Gemini CLI), pastes an AGENTS.md for scoring, or when a repo has no AGENTS.md and an agent keeps guessing its commands.",
       "url": "agents-md.tar.gz",
-      "digest": "sha256:b5c45c369a02f6c9d4170343f2bc858a5e9a828b122274b9384852316d70bca2"
+      "digest": "sha256:48af109ec8870135b6ec6a05c01306214be62be16b3ae21b9ec636c74b4216e2"
     }
   ]
 }
