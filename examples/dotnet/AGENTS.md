@@ -25,7 +25,7 @@ dotnet build                              # warnings are errors
 dotnet test                               # needs Docker running, starts PostgreSQL
 dotnet format --verify-no-changes         # style check, CI runs it too
 dotnet ef migrations add AddOrderStatus -p src/Api -o Data/Migrations
-dotnet ef database update -p src/Api      # local database only
+dotnet ef database update -p src/Api --connection "$DB_CONNECTION"   # local database only
 ```
 
 Run `dotnet format` without the flag to fix style, and only on files you touched.
