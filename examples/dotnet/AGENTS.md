@@ -64,6 +64,12 @@ Run `dotnet format` without the flag to fix style, and only on files you touched
 - Never use `IgnoreQueryFilters()` without a comment that says why it is safe.
 - Do not add a NuGet package without asking, and check its license first.
 
+## Code Review Rules
+
+- Every query on tenant data goes through the global query filters, and a test proves that another tenant gets 404.
+- A model change ships with its migration, and no migration already on `main` was edited or deleted.
+- Error responses are `ProblemDetails` and never include exception messages, SQL or connection details.
+
 ## Done means
 
 - `dotnet build`, `dotnet test` and `dotnet format --verify-no-changes` pass.
